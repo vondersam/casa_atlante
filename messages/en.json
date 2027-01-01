@@ -1,4 +1,17 @@
 {
+  "guide": {
+    "title": "House guide",
+    "instructions": "Enter the six-digit code from your host. It works from check-in until checkout.",
+    "code": "Guest access code",
+    "open": "Open guide",
+    "checking": "Checking…",
+    "exit": "Sign out",
+    "help": "Need help?",
+    "contact": "Contact your host",
+    "invalid": "This code isn’t active. Check the digits and your stay dates.",
+    "limited": "Too many attempts. Please try again in 10 minutes.",
+    "unavailable": "The guide is temporarily unavailable. Please contact your host."
+  },
   "common": {
     "localeTag": "en-GB"
   },
