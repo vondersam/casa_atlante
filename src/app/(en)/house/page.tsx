@@ -26,8 +26,8 @@ export default function TheHome() {
                 Free private parking and extra space at the property entrance
               </li>
               <li>
-                Free 40/5 Mbps internet via WiFi and Ethernet for those working
-                remotely
+                Free Wi-Fi and Ethernet for remote work (100 Mbps download
+                and 40 Mbps upload)
               </li>
               <li>100% cotton bed linen, towels, sofa blankets, and pillows</li>
               <li>Plenty of storage in custom-made wooden wardrobes</li>

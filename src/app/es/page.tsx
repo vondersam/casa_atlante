@@ -117,7 +117,10 @@ export default function Home() {
               <ul>
                 <li>Energía solar conectada a la red, doble acristalamiento y bomba de calor</li>
                 <li>Sábanas 100% algodón, toallas, mantas y cojines decorativos</li>
-                <li>Internet gratuito de 40/5 Mbps por WiFi y Ethernet para trabajar en remoto</li>
+                <li>
+                  Internet gratuito por Wi-Fi y Ethernet para trabajar en remoto
+                  (100 Mbps de descarga y 40 Mbps de subida)
+                </li>
                 <li>Mosquiteras, contraventanas y cortinas en todas las habitaciones</li>
               </ul>
             </article>

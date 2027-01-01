@@ -119,7 +119,8 @@ export default function Home() {
                   100% cotton bed linen, towels, blankets, decorative pillows
                 </li>
                 <li>
-                  Free 40/5 Mbps internet via WiFi and Ethernet for remote work
+                  Free Wi-Fi and Ethernet for remote work (100 Mbps download
+                  and 40 Mbps upload)
                 </li>
                 <li>Mosquito nets, shutters, and curtains in every room</li>
               </ul>
