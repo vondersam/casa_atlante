@@ -26,8 +26,8 @@ export default function TheHome() {
             <ul>
               <li>Aparcamiento privado gratuito y espacio extra en la entrada</li>
               <li>
-                Internet gratuito de 40/5 Mbps por WiFi y Ethernet para quienes
-                trabajan en remoto
+                Internet gratuito por Wi-Fi y Ethernet para trabajar en remoto
+                (100 Mbps de descarga y 40 Mbps de subida)
               </li>
               <li>Sábanas 100% algodón, toallas, mantas para el sofá y cojines</li>
               <li>Mucho espacio de almacenaje en armarios de madera a medida</li>
