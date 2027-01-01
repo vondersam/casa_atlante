@@ -113,6 +113,23 @@ and 100 total per 10 minutes. Outside Vercel, use a proxy that overwrites
 Rotating `GUIDE_SECRET` invalidates code lookups. Revoke affected stays before replacing
 codes. To force a global logout, delete the rows in `public.guide_sessions`.
 
-Keep future private content behind the server access check in
-`src/app/components/guide/guide.tsx`. Shared translation files, client components
-and files under `public/` are publicly accessible.
+### Editing the bilingual HTML guide
+
+The authenticated guide renders server-side from the **private** Supabase Storage
+bucket `house-guide`. Keep the bucket private and restrict reads and writes to the
+service role. Use sample data for preview projects. Never commit the source PDF,
+private JSON, guest contact details, Wi-Fi credentials or the private images.
+
+- In Storage, download `v1/en.json` and `v1/es.json`, update both languages and
+  replace the files in the same folder. See the `Brochure` type and validation in
+  `src/lib/guide/brochure.ts`. Use plain text. The viewer supplies the HTML.
+- Preserve the chapter and topic IDs in both versions. Quick links and special
+  controls depend on `arrival`, `wifi`, `parking`, `contact` and `emergencies`.
+- The same folder contains `cover.webp`, `parking.webp`, `julio.webp` and
+  `atlante.webp`. Preserve the aspect ratios listed in `guideImages` when replacing
+  them. The bucket accepts JSON and WebP files up to 1 MiB. JSON is limited to
+  128,000 bytes by the viewer.
+- Verify both languages with an owner session. Open the full-size parking map
+  and check that `GET /api/guide/images/parking` returns 401 in a private window
+  without a session. Unknown file names return 404. Image responses are private
+  and never use the public image optimizer.
