@@ -61,3 +61,58 @@ Trigger the cron endpoint manually with the cron secret:
 ```bash
 curl -H "Authorization: Bearer $CRON_SECRET" https://www.casa-atlante.com/api/cron
 ```
+
+## Private house guide
+
+The permanent QR points to `https://www.casa-atlante.com/guide`. Use the
+[PNG](docs/casa-atlante-guide-qr.png) in Google Docs or the [SVG](docs/casa-atlante-guide-qr.svg)
+for vector printing. Keep the white margin and test the final printed size on a phone.
+The Spanish route is `/es/guide`. Neither route contains a credential.
+
+### One-time setup
+
+1. Apply [the migration](supabase/migrations/20270101000000_guest_guide.sql) once in
+   the target Supabase project's SQL Editor. It creates separate stays, sessions and
+   attempt counters. Calendar synchronization does not manage guide access.
+2. In Supabase Auth, enable email/password and authenticator app (TOTP) enrollment
+   and verification. Create a confirmed user for the owner with a strong unique
+   password. Copy the user's UUID from Authentication → Users.
+3. Keep the existing `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Set these
+   additional server environment variables in Vercel and in `.env.local` for local work.
+   Use separate Supabase projects and secrets for testing and production.
+
+   | Variable | Value |
+   | --- | --- |
+   | `GUIDE_OWNER_ID` | UUID of the single permitted owner |
+   | `SUPABASE_PUBLISHABLE_KEY` | Project publishable key for Supabase Auth |
+   | `GUIDE_SECRET` | Random secret generated once with `openssl rand -hex 32`. Keep it stable and private. |
+
+4. Deploy over HTTPS. Visit `/admin`, sign in, enroll an authenticator app if prompted
+   and verify its six-digit code. The owner session lasts eight hours. Use **Open house guide**
+   to preview the content without a reservation.
+5. Before distributing the brochure, verify the production QR in a private browser.
+   Confirm that a future code fails, an active code works on two devices, and revocation
+   or checkout blocks both devices on reload. Revoke test codes after use.
+
+### Managing a stay
+
+Create one code per reservation in `/admin`. Dates and times use Atlantic/Canary,
+including daylight saving. The default window is 15:00 on arrival through just before
+10:00 on departure. Active windows cannot overlap. Copy the code immediately and send
+it privately with the check-in instructions. Only a keyed digest is stored. To replace a
+lost code, revoke the stay and create it again. Manually revoke cancellations.
+
+Extend checkout before the existing deadline. Previously signed-in devices may need
+to enter the same code again at the original checkout. Revocation blocks subsequent
+requests, including for existing sessions. It cannot recall already viewed or saved
+content. Anyone holding the current code can use it during the stay, regardless of location.
+
+Guest and owner flows each have separate limits of 10 attempts per Vercel client IP
+and 100 total per 10 minutes. Outside Vercel, use a proxy that overwrites
+`x-vercel-forwarded-for` with the trusted client address, or strip it for a shared bucket.
+Rotating `GUIDE_SECRET` invalidates code lookups. Revoke affected stays before replacing
+codes. To force a global logout, delete the rows in `public.guide_sessions`.
+
+Keep future private content behind the server access check in
+`src/app/components/guide/guide.tsx`. Shared translation files, client components
+and files under `public/` are publicly accessible.

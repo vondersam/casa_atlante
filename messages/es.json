@@ -1,4 +1,17 @@
 {
+  "guide": {
+    "title": "Guía de la casa",
+    "instructions": "Introduce el código de seis dígitos que te envió tu anfitrión. Es válido desde la hora de entrada hasta la de salida.",
+    "code": "Código de acceso",
+    "open": "Abrir guía",
+    "checking": "Comprobando…",
+    "exit": "Cerrar sesión",
+    "help": "¿Necesitas ayuda?",
+    "contact": "Contacta con tu anfitrión",
+    "invalid": "Este código no está activo. Comprueba los dígitos y las fechas de tu estancia.",
+    "limited": "Demasiados intentos. Vuelve a intentarlo en 10 minutos.",
+    "unavailable": "La guía no está disponible en este momento. Contacta con tu anfitrión."
+  },
   "common": {
     "localeTag": "es-ES"
   },
